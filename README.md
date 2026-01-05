@@ -133,7 +133,7 @@ async function request(url: string, body: any) {
 
 async function login(username: string, password: string) {
     // set up SRP authenticator & get public key
-    let authenticator = new GSASRPAuthenticator(username);
+    let authenticator = new GSASRPAuthenticator(username.toLowerCase());
     let initData = await authenticator.getInit();
 
     // request SRP init data from server
